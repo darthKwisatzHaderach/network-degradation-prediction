@@ -1,0 +1,34 @@
+# Local environment and editor settings
+.DS_Store
+.idea/
+.vscode/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+AGENTS.md
+.agents/
+.codex/
+.cursor/
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Source data and reproducible intermediate files
+/Shanghai-Telcome-Six-Months-DataSet/
+/data/
+/artifacts/
+/outputs/
+/archive/
+/PLAN_00.md
