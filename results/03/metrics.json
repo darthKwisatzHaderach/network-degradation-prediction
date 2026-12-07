@@ -1,0 +1,21 @@
+{
+  "task": "Кластеризация пользователей по поведению",
+  "model": "KMeans",
+  "n_clusters": 5,
+  "features": [
+    "log_session_count",
+    "log_active_days",
+    "log_known_towers",
+    "log_median_duration_s",
+    "night_share"
+  ],
+  "min_sessions_train": 20,
+  "n_users_train": 6355,
+  "silhouette_train": 0.2839,
+  "ari_stability_range": [
+    0.96,
+    0.999
+  ],
+  "random_state": 42,
+  "train_period": "2014-05-31 — 2014-09-30"
+}
