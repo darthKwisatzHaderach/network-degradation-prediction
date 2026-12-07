@@ -19,5 +19,11 @@
   "random_state": 42,
   "train_period": "2014-05-31 — 2014-09-30",
   "silhouette_ward": 0.2091,
-  "ari_kmeans_ward": 0.5378
+  "ari_kmeans_ward": 0.5378,
+  "silhouette_gmm": 0.0895,
+  "ari_kmeans_gmm": 0.2907,
+  "dbscan_eps": 0.7,
+  "dbscan_min_samples": 10,
+  "dbscan_noise_share": 0.0447,
+  "dbscan_clusters_without_noise": 1
 }
