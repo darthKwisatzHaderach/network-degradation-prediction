@@ -7,10 +7,6 @@ venv/
 .env
 .env.*
 !.env.example
-AGENTS.md
-.agents/
-.codex/
-.cursor/
 
 # Python and Jupyter caches
 __pycache__/
@@ -31,4 +27,3 @@ dist/
 /artifacts/
 /outputs/
 /archive/
-/PLAN_00.md
