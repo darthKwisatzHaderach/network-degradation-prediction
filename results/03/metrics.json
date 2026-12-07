@@ -17,5 +17,7 @@
     0.999
   ],
   "random_state": 42,
-  "train_period": "2014-05-31 — 2014-09-30"
+  "train_period": "2014-05-31 — 2014-09-30",
+  "silhouette_ward": 0.2091,
+  "ari_kmeans_ward": 0.5378
 }
