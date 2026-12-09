@@ -1,0 +1,35 @@
+{
+  "task": "Аномалии перемещений пользователей",
+  "model": "Двухэтапная схема: фильтр внешних БС (>100 км) + IsolationForest (4 признака, окно <=1 ч)",
+  "features": [
+    "log_distance_km",
+    "log_eff_speed_kmh",
+    "route_rarity",
+    "log_user_dist_ratio"
+  ],
+  "train_period": "2014-05-31 - 2014-09-30",
+  "region_radius_km": 100.0,
+  "max_gap_s": 3600.0,
+  "cell_margin_km": 3.0,
+  "n_out_of_region_towers_train": 32,
+  "n_high_risk_towers_train": 68,
+  "if_score_threshold_99pct": 0.6362,
+  "alert_rate_val": 0.0108,
+  "alert_rate_test": 0.0106,
+  "seed_stability_spearman": [
+    0.9862,
+    0.9912
+  ],
+  "seed_stability_top1pct_jaccard": [
+    0.81,
+    0.867
+  ],
+  "val_top20_hard_jump_proxy": 1.0,
+  "synth_pr_auc_adjusted_rules": 0.9157,
+  "synth_pr_auc_if": 0.8701,
+  "synth_pr_auc_lof": 0.1377,
+  "synth_precision_at_900_if": 0.8,
+  "synth_recall_rare_route_adjusted_rules": 0.357,
+  "synth_recall_rare_route_if": 0.473,
+  "random_state": 42
+}
