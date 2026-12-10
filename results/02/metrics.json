@@ -1,0 +1,33 @@
+{
+  "task": "Активность базовых станций: прогноз числа начавшихся сессий на следующий час",
+  "model": "HistGradientBoostingRegressor (loss=poisson)",
+  "baseline": "тот же час прошлой недели",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_24",
+    "lag_48",
+    "lag_168",
+    "mean_24h",
+    "mean_week",
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "train_period": "2014-06-07 — 2014-09-30",
+  "mae_baseline_val": 0.5339,
+  "mae_model_val": 0.4165,
+  "wape_baseline_val": 121.53,
+  "wape_model_val": 94.8,
+  "mae_baseline_test": 0.5931,
+  "mae_model_test": 0.4899,
+  "wape_baseline_test": 115.24,
+  "wape_model_test": 95.18,
+  "wape_network_total_baseline_test": 7.38,
+  "wape_network_total_model_test": 5.56,
+  "mae_by_tower_median_test": 0.3482,
+  "n_towers_test": 2809,
+  "n_towers_zero_fact_test": 0,
+  "random_state": 42
+}
