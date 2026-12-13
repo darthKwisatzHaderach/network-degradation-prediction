@@ -1,0 +1,128 @@
+{
+  "version": "simplified",
+  "long_hours": 6,
+  "checkpoints": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "threshold": 0.7573676769743198,
+  "false_alert_limit": 0.05,
+  "validation_tuning_budget": 0.045,
+  "features": [
+    "elapsed_hours",
+    "expected_sessions",
+    "active_probability",
+    "reference_weeks",
+    "expected_missing_mass",
+    "previous_gap_hours",
+    "past_gap_median",
+    "past_gap_mean",
+    "past_gap_long_share",
+    "past_gap_count",
+    "sessions_lag_1",
+    "sessions_lag_2",
+    "sessions_lag_3",
+    "sessions_lag_6",
+    "sessions_lag_24",
+    "sessions_lag_48",
+    "sessions_lag_168",
+    "past_mean_6",
+    "past_active_6",
+    "past_mean_24",
+    "past_active_24",
+    "past_mean_168",
+    "past_active_168",
+    "past_std_24",
+    "expected_next_1",
+    "active_next_1",
+    "expected_next_3",
+    "active_next_3",
+    "expected_next_6",
+    "active_next_6",
+    "expected_next_12",
+    "active_next_12",
+    "reference_gap_remaining_1w",
+    "reference_gap_remaining_2w",
+    "reference_gap_remaining_3w",
+    "reference_gap_remaining_4w",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_weekend"
+  ],
+  "periods": {
+    "train": [
+      "2014-06-29 00:00:00",
+      "2014-10-01 00:00:00"
+    ],
+    "validation": [
+      "2014-10-01 00:00:00",
+      "2014-11-01 00:00:00"
+    ],
+    "test": [
+      "2014-11-01 00:00:00",
+      "2014-11-30 23:00:00"
+    ]
+  },
+  "alerts": {
+    "validation": {
+      "event_recall": 0.4326568265682657,
+      "precision": 0.8079242032730405,
+      "true_alerts": 2814,
+      "false_alerts": 669,
+      "long_events": 6504,
+      "events": 56705,
+      "unknown_label_alerts": 14,
+      "false_alerts_per_tower_day": 0.04499899105401224,
+      "monitored_tower_days": 14867.0,
+      "warning_hours_median": 3.0,
+      "warning_hours_min": 2.0,
+      "detection_delay_hours_median": 3.0
+    },
+    "test": {
+      "event_recall": 0.4742801682303462,
+      "precision": 0.8015308911973756,
+      "true_alerts": 2932,
+      "false_alerts": 726,
+      "long_events": 6182,
+      "events": 59033,
+      "unknown_label_alerts": 7,
+      "false_alerts_per_tower_day": 0.04962886586192557,
+      "monitored_tower_days": 14628.583333333334,
+      "warning_hours_median": 3.0,
+      "warning_hours_min": 2.0,
+      "detection_delay_hours_median": 3.0
+    }
+  },
+  "duration_mae_by_checkpoint": {
+    "1.0": {
+      "n": 59033.0,
+      "mae_hours": 1.6339301475473442
+    },
+    "2.0": {
+      "n": 27379.0,
+      "mae_hours": 2.4121620467411042
+    },
+    "3.0": {
+      "n": 14157.0,
+      "mae_hours": 3.2097519057482953
+    },
+    "4.0": {
+      "n": 9890.0,
+      "mae_hours": 3.4851807663595626
+    }
+  },
+  "reference_before_simplify": {
+    "event_recall": 0.4742801682303462,
+    "precision": 0.8015308911973756,
+    "false_alerts_per_tower_day": 0.04962886586192557,
+    "warning_hours_median": 3.0,
+    "mae_hours": 1.6339301475473442
+  },
+  "test_reused_from_previous_versions": true,
+  "test_used_for_selection": false,
+  "seed": 42
+}
