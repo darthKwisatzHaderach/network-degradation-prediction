@@ -7,6 +7,7 @@
   "duration": {
     "model": "HistGradientBoostingRegressor(loss='absolute_error')",
     "baseline": "медиана длительности по часу (фолбэк — глобальная медиана)",
+    "history_rule": "история пользователя и статистика вышки — только по сессиям, завершившимся к началу текущей (end time < start time); цель — только для сессий, целиком лежащих в периоде (period == end_period)",
     "features": [
       "hour_sin",
       "hour_cos",
@@ -26,72 +27,77 @@
         "все": {
           "n": 4802988,
           "baseline_mae_min": 34.28,
-          "model_mae_min": 26.72
+          "model_mae_min": 26.94
         },
         "новые пользователи": {
           "n": 9481,
           "baseline_mae_min": 28.96,
-          "model_mae_min": 27.29
+          "model_mae_min": 26.84
         },
         "вернувшиеся пользователи": {
           "n": 4793507,
           "baseline_mae_min": 34.3,
-          "model_mae_min": 26.72
+          "model_mae_min": 26.94
+        },
+        "новые вышки": {
+          "n": 4190,
+          "baseline_mae_min": 50.2,
+          "model_mae_min": 42.52
         },
         "известные вышки": {
-          "n": 4348890,
-          "baseline_mae_min": 34.15,
-          "model_mae_min": 26.64
+          "n": 4344700,
+          "baseline_mae_min": 34.13,
+          "model_mae_min": 26.84
         }
       },
       "validation": {
         "все": {
-          "n": 1041333,
-          "baseline_mae_min": 34.43,
-          "model_mae_min": 27.66
+          "n": 1040610,
+          "baseline_mae_min": 34.39,
+          "model_mae_min": 27.53
         },
         "новые пользователи": {
           "n": 142,
           "baseline_mae_min": 23.41,
-          "model_mae_min": 21.32
+          "model_mae_min": 20.82
         },
         "вернувшиеся пользователи": {
-          "n": 1041191,
-          "baseline_mae_min": 34.43,
-          "model_mae_min": 27.66
+          "n": 1040468,
+          "baseline_mae_min": 34.39,
+          "model_mae_min": 27.53
         },
         "известные вышки": {
-          "n": 926169,
-          "baseline_mae_min": 34.26,
-          "model_mae_min": 27.55
+          "n": 925526,
+          "baseline_mae_min": 34.22,
+          "model_mae_min": 27.4
         }
       },
       "test": {
         "все": {
           "n": 1105935,
           "baseline_mae_min": 36.24,
-          "model_mae_min": 29.28
+          "model_mae_min": 29.56
         },
         "новые пользователи": {
           "n": 116,
           "baseline_mae_min": 21.63,
-          "model_mae_min": 20.37
+          "model_mae_min": 19.55
         },
         "вернувшиеся пользователи": {
           "n": 1105819,
           "baseline_mae_min": 36.24,
-          "model_mae_min": 29.28
+          "model_mae_min": 29.56
         },
         "известные вышки": {
           "n": 959266,
           "baseline_mae_min": 36.3,
-          "model_mae_min": 29.41
+          "model_mae_min": 29.68
         }
       }
     }
   },
   "next_tower": {
-    "model": "Ансамбль двух HistGradientBoostingClassifier (beh + rich) + частотный приор — ранжирование кандидатов",
+    "model": "Ранжирование кандидатов HistGradientBoostingClassifier (наборы beh/rich); конфигурация бленда и частотный приор подобраны по validation (weight_tuning_validation)",
     "baseline": "самый частый переход с текущей вышки (фолбэк — глобально частый)",
     "features_beh": [
       "trans_freq",
@@ -127,16 +133,97 @@
       "user_rank",
       "neigh_rank"
     ],
-    "w_beh": 0.25,
+    "stats_split": "2014-08-01",
+    "training_examples_after_split": 1495176,
+    "w_beh": 0.0,
     "candidates": {
       "top_trans": 10,
       "top_user": 5,
       "top_global": 4,
       "top_neighbors": 5
     },
-    "gamma_prior": 0.01,
+    "gamma_prior": 0.0,
     "max_train_transitions": 800000,
     "max_eval_transitions": 250000,
+    "weight_tuning_validation": [
+      {
+        "W_BEH": 1.0,
+        "GAMMA_PRIOR": 0.0,
+        "Accuracy@1": 0.5837,
+        "Recall@3": 0.7501,
+        "среднее Accuracy@1 и Recall@3": 0.6669
+      },
+      {
+        "W_BEH": 0.0,
+        "GAMMA_PRIOR": 0.0,
+        "Accuracy@1": 0.6015,
+        "Recall@3": 0.795,
+        "среднее Accuracy@1 и Recall@3": 0.6982
+      },
+      {
+        "W_BEH": 0.25,
+        "GAMMA_PRIOR": 0.0,
+        "Accuracy@1": 0.6009,
+        "Recall@3": 0.7888,
+        "среднее Accuracy@1 и Recall@3": 0.6948
+      },
+      {
+        "W_BEH": 0.25,
+        "GAMMA_PRIOR": 0.01,
+        "Accuracy@1": 0.5996,
+        "Recall@3": 0.7876,
+        "среднее Accuracy@1 и Recall@3": 0.6936
+      },
+      {
+        "W_BEH": 0.25,
+        "GAMMA_PRIOR": 0.05,
+        "Accuracy@1": 0.5951,
+        "Recall@3": 0.7669,
+        "среднее Accuracy@1 и Recall@3": 0.681
+      },
+      {
+        "W_BEH": 0.5,
+        "GAMMA_PRIOR": 0.0,
+        "Accuracy@1": 0.5972,
+        "Recall@3": 0.781,
+        "среднее Accuracy@1 и Recall@3": 0.6891
+      },
+      {
+        "W_BEH": 0.5,
+        "GAMMA_PRIOR": 0.01,
+        "Accuracy@1": 0.5972,
+        "Recall@3": 0.7804,
+        "среднее Accuracy@1 и Recall@3": 0.6888
+      },
+      {
+        "W_BEH": 0.5,
+        "GAMMA_PRIOR": 0.05,
+        "Accuracy@1": 0.5949,
+        "Recall@3": 0.7621,
+        "среднее Accuracy@1 и Recall@3": 0.6785
+      },
+      {
+        "W_BEH": 0.75,
+        "GAMMA_PRIOR": 0.0,
+        "Accuracy@1": 0.5916,
+        "Recall@3": 0.7671,
+        "среднее Accuracy@1 и Recall@3": 0.6794
+      },
+      {
+        "W_BEH": 0.75,
+        "GAMMA_PRIOR": 0.01,
+        "Accuracy@1": 0.5929,
+        "Recall@3": 0.7701,
+        "среднее Accuracy@1 и Recall@3": 0.6815
+      },
+      {
+        "W_BEH": 0.75,
+        "GAMMA_PRIOR": 0.05,
+        "Accuracy@1": 0.5934,
+        "Recall@3": 0.7564,
+        "среднее Accuracy@1 и Recall@3": 0.6749
+      }
+    ],
     "baseline_metrics": {
       "validation": {
         "все": {
@@ -207,77 +294,77 @@
       "validation": {
         "все": {
           "n": 250000,
-          "accuracy_at_1": 0.5994,
-          "recall_at_3": 0.788,
-          "candidate_coverage_at_3": 0.8942
+          "accuracy_at_1": 0.6015,
+          "recall_at_3": 0.795,
+          "candidate_pool_coverage": 0.8942
         },
         "новые пользователи": {
           "n": 1010,
-          "accuracy_at_1": 0.6653,
-          "recall_at_3": 0.7426,
-          "candidate_coverage_at_3": 0.8455
+          "accuracy_at_1": 0.6673,
+          "recall_at_3": 0.7574,
+          "candidate_pool_coverage": 0.8455
         },
         "вернувшиеся пользователи": {
           "n": 248990,
-          "accuracy_at_1": 0.5991,
-          "recall_at_3": 0.7882,
-          "candidate_coverage_at_3": 0.8944
+          "accuracy_at_1": 0.6013,
+          "recall_at_3": 0.7952,
+          "candidate_pool_coverage": 0.8944
         },
         "известные вышки": {
           "n": 250000,
-          "accuracy_at_1": 0.5994,
-          "recall_at_3": 0.788,
-          "candidate_coverage_at_3": 0.8942
+          "accuracy_at_1": 0.6015,
+          "recall_at_3": 0.795,
+          "candidate_pool_coverage": 0.8942
         },
         "вышки, новые для пользователя": {
           "n": 22487,
-          "accuracy_at_1": 0.2549,
-          "recall_at_3": 0.3707,
-          "candidate_coverage_at_3": 0.5355
+          "accuracy_at_1": 0.3174,
+          "recall_at_3": 0.3765,
+          "candidate_pool_coverage": 0.5355
         },
         "вышки, известные пользователю": {
           "n": 227513,
-          "accuracy_at_1": 0.6334,
-          "recall_at_3": 0.8293,
-          "candidate_coverage_at_3": 0.9297
+          "accuracy_at_1": 0.6296,
+          "recall_at_3": 0.8364,
+          "candidate_pool_coverage": 0.9297
         }
       },
       "test": {
         "все": {
           "n": 250000,
-          "accuracy_at_1": 0.5906,
-          "recall_at_3": 0.7823,
-          "candidate_coverage_at_3": 0.8902
+          "accuracy_at_1": 0.5985,
+          "recall_at_3": 0.7883,
+          "candidate_pool_coverage": 0.8902
         },
         "новые пользователи": {
           "n": 2933,
-          "accuracy_at_1": 0.6836,
-          "recall_at_3": 0.7617,
-          "candidate_coverage_at_3": 0.8551
+          "accuracy_at_1": 0.6853,
+          "recall_at_3": 0.7852,
+          "candidate_pool_coverage": 0.8551
         },
         "вернувшиеся пользователи": {
           "n": 247067,
-          "accuracy_at_1": 0.5895,
-          "recall_at_3": 0.7826,
-          "candidate_coverage_at_3": 0.8907
+          "accuracy_at_1": 0.5975,
+          "recall_at_3": 0.7884,
+          "candidate_pool_coverage": 0.8907
         },
         "известные вышки": {
           "n": 250000,
-          "accuracy_at_1": 0.5906,
-          "recall_at_3": 0.7823,
-          "candidate_coverage_at_3": 0.8902
+          "accuracy_at_1": 0.5985,
+          "recall_at_3": 0.7883,
+          "candidate_pool_coverage": 0.8902
         },
         "вышки, новые для пользователя": {
           "n": 29693,
-          "accuracy_at_1": 0.3224,
-          "recall_at_3": 0.4714,
-          "candidate_coverage_at_3": 0.6122
+          "accuracy_at_1": 0.4166,
+          "recall_at_3": 0.4715,
+          "candidate_pool_coverage": 0.6122
         },
         "вышки, известные пользователю": {
           "n": 220307,
-          "accuracy_at_1": 0.6268,
-          "recall_at_3": 0.8243,
-          "candidate_coverage_at_3": 0.9277
+          "accuracy_at_1": 0.623,
+          "recall_at_3": 0.831,
+          "candidate_pool_coverage": 0.9277
         }
       }
     }
